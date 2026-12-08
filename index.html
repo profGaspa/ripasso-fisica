@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripasso di dinamica in due giorni</title>
+<meta name="claude:search" content="Piano di ripasso in due giorni per un compito di fisica di terza liceo: piano inclinato con e senza attrito, corpi a contatto e corpi legati da una fune. Ogni giorno è diviso in blocchi con durata, teoria da rileggere ed esercizi del libro con risultato e impostazione nascosti, da scoprire dopo il tentativo. Sembra un quaderno a quadretti con le correzioni in rosso, con spunte che ricordano gli esercizi fatti.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ripasso">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f3fa8">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma, da compagna di studio precisa; IDEA: il quaderno a quadretti con la correzione in rosso
+   PICTURE: il piano inclinato disegnato a mano con le tre forze; COLOUR: carta, inchiostro blu, penna rossa, evidenziatore giallo
+   TYPE: Lexend titoli, Atkinson Hyperlegible testo, Kalam per le note "a penna"; LAYOUT: testata con disegno e metodo, poi due giornate come orari, poi le schede di teoria */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#121826);--grid:light-dark(#dfe6f3,#1e2840);--ink:light-dark(#1b2233,#e7ebf4);--soft:light-dark(#5a6478,#a3adc2);--blue:light-dark(#1f3fa8,#8fb0ff);--red:light-dark(#c8202a,#ff7a7f);--hl:light-dark(#ffe866,#6b5a00);--card:light-dark(#ffffff,#1a2235);--line:light-dark(#d5dae5,#2d3854);--p1:light-dark(#c8202a,#ff7a7f);--p2:light-dark(#d9730d,#ffb066);--p3:light-dark(#1f3fa8,#8fb0ff);--p4:light-dark(#5a6478,#a3adc2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.pen{font-family:Kalam,cursive;color:var(--red)}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lede{font-size:18px;color:var(--soft);max-width:60ch;margin:14px 0 22px}
+.fig{position:relative;min-height:300px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.method{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:m}
+.method li{counter-increment:m;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.method li::before{content:counter(m);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 15px Lexend;background:var(--ink);color:var(--bg)}
+.method li:nth-child(3)::before{background:var(--red)}
+.prog{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:15px}
+.tag{display:inline-block;font:700 13px Lexend;padding:2px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.t1{background:var(--p1)}.t2{background:var(--p2)}.t3{background:var(--p3)}.t4{background:var(--p4)}
+:root[data-theme=dark] .tag,.tag{color:var(--bg)}
+@media(max-width:820px){.top{grid-template-columns:1fr}}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Due giorni per piano inclinato e corpi legati</h1>
+   <p class="lede">Capitolo 3, pagine 90–95. Il piano segue le tue priorità: prima tutto ciò che è <b>primo</b>, poi secondo, terzo e quarto. Risultati e impostazioni restano coperti finché non li apri tu.</p>
+   <ol class="method">
+    <li><span><b>Prova</b> senza libro né appunti.</span></li>
+    <li><span><b>Controlla</b> con il risultato del libro (bottone «Risultato»).</span></li>
+    <li><span><b>Correggi accanto</b>, in un altro colore, <span class="pen">senza cancellare</span>.</span></li>
+    <li><span>Per ogni errore <b>una riga</b>: quale principio o quale passaggio era sbagliato.</span></li>
+   </ol>
+   <div class="prog"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 esercizi fatti</b><button id="reset" style="border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:44px">Azzera spunte</button></div>
+   <div class="legend"><span><span class="tag t1">Primo</span> fondamentale</span><span><span class="tag t2">Secondo</span></span><span><span class="tag t3">Terzo</span></span><span><span class="tag t4">Quarto</span> se resta tempo</span></div>
+  </div>
+  <div class="fig" aria-label="Piano inclinato con le forze agenti sul blocco">
+   <svg viewBox="0 0 440 300" role="img">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+    <path d="M30 260 L410 260 L410 70 Z" fill="var(--grid)" stroke="var(--ink)" stroke-width="2.5"/>
+    <path d="M80 260 A50 50 0 0 0 78 246" fill="none" stroke="var(--red)" stroke-width="2"/>
+    <text x="88" y="252" font-family="Kalam" font-size="20" fill="var(--red)">α</text>
+    <g transform="translate(250 150) rotate(-26.6)">
+     <rect x="-40" y="-52" width="80" height="52" rx="5" fill="var(--hl)" stroke="var(--ink)" stroke-width="2.5"/>
+    </g>
+    <g stroke-width="3.5" fill="none" stroke-linecap="round">
+     <line x1="238" y1="129" x2="238" y2="232" stroke="var(--ink)" marker-end="url(#ar)"/>
+     <line x1="238" y1="129" x2="198" y2="49" stroke="var(--blue)" marker-end="url(#ar)"/>
+     <line x1="238" y1="129" x2="312" y2="92" stroke="var(--red)" marker-end="url(#ar)"/>
+     <line x1="238" y1="129" x2="180" y2="158" stroke="var(--soft)" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+    </g>
+    <g font-family="Kalam" font-size="19" font-weight="700">
+     <text x="246" y="236" fill="var(--ink)">F_P = mg</text>
+     <text x="150" y="44" fill="var(--blue)">F_V</text>
+     <text x="318" y="88" fill="var(--red)">F_d = μ F_V</text>
+     <text x="112" y="178" fill="var(--soft)">mg sin α</text>
+    </g>
+    <text x="30" y="290" font-family="Kalam" font-size="17" fill="var(--soft)">l'attrito è opposto al moto, lungo il piano</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="nav"><a href="#giorno-1">Giorno 1</a><a href="#giorno-2">Giorno 2</a><a href="#poco-tempo">Se hai poco tempo</a><a href="#teoria">Schede di teoria</a><a href="#vigilia">Prima del compito</a></nav>
+
+<style>
+.day{display:grid;gap:18px;margin-top:22px}
+.blk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.dur{font:700 26px/1 Lexend;color:var(--blue);white-space:nowrap}.dur small{display:block;font:400 14px/1.4 "Atkinson Hyperlegible";color:var(--soft);margin-top:6px;white-space:normal}
+.blk h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.blk p{margin:8px 0 0}.blk ul{margin:8px 0 0;padding-left:20px}
+.pause{background:transparent;border-style:dashed}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.ex{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.ex.done{border-color:var(--blue);box-shadow:inset 4px 0 0 var(--blue)}
+.exh{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.exh b{font-family:Lexend}.min{font:700 12px Lexend;color:var(--red);border:1.5px solid var(--red);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.ex p{margin:0;font-size:15.5px}
+.ex label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+.ex input{width:22px;height:22px;accent-color:var(--blue)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 10px;min-height:44px;font-size:15px}
+.btns button[aria-expanded=true]{border-color:var(--red);color:var(--red)}
+.rev{display:none;font-family:Kalam,cursive;font-size:17px;color:var(--red);border-top:1px dashed var(--line);padding-top:6px}
+.rev.show{display:block}
+@media(max-width:600px){.blk{grid-template-columns:1fr;gap:8px}.dur{font-size:22px}}
+</style>
+<main>
+<section class="band" id="giorno-1">
+ <div class="wrap">
+  <h2>Giorno 1 · piano inclinato e corpi a contatto</h2>
+  <p class="lede" style="margin-bottom:0">Circa 4 ore e mezza, pause comprese. Tutto di priorità <b>primo</b>.</p>
+  <div class="day" id="d1"></div>
+ </div>
+</section>
+<section class="band" id="giorno-2" style="padding-top:0">
+ <div class="wrap">
+  <h2>Giorno 2 · la fune, poi secondo, terzo e quarto</h2>
+  <p class="lede" style="margin-bottom:0">Circa 4 ore e mezza. Si chiude il primo blocco, poi si scende di priorità.</p>
+  <div class="day" id="d2"></div>
+ </div>
+</section>
+
+<style>
+.short{background:var(--hl);color:var(--ink);border-radius:14px;padding:22px}
+:root[data-theme=dark] .short,.short{color:light-dark(#1b2233,#fff8d0)}
+.short ul{margin:10px 0 0;padding-left:20px}
+</style>
+<section class="band" id="poco-tempo" style="padding-top:0">
+ <div class="wrap short">
+  <h2>Se hai poco tempo</h2>
+  <p style="margin:10px 0 0">Fai solo gli esercizi con il bollino <span class="min" style="background:var(--card)">minimo</span>: sono i primi due di ogni gruppo, come chiesto dal professore.</p>
+  <ul>
+   <li><b>Senza attrito:</b> 37, 45 · <b>con attrito:</b> 40, 42 · <b>contatto:</b> 65, 68 · <b>fune:</b> 70, 71.</li>
+   <li>Poi l'esempio di pag. 94 con il riquadro «?» e il n. 67 (secondo).</li>
+   <li>Terzo e quarto solo se ti resta tempo: tra i terzi, comincia da 38 e 41.</li>
+  </ul>
+ </div>
+</section>
+
+<style>
+.th{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:22px}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tc h3{margin-bottom:6px}.tc .pg{font-size:14px;color:var(--soft)}
+.f{display:block;font:700 19px/1.4 "Atkinson Hyperlegible";background:var(--bg);border-left:4px solid var(--blue);padding:8px 12px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.tc ul{padding-left:20px;margin:8px 0 0}.tc li{margin-bottom:4px}
+.trap{color:var(--red)}
+</style>
+<section class="band" id="teoria" style="padding-top:0">
+ <div class="wrap">
+  <h2>Schede di teoria</h2>
+  <p class="lede" style="margin-bottom:0">Rileggile prima dei blocchi di esercizi e la mattina del compito. I numeri tra parentesi quadre sono le formule del libro.</p>
+  <div class="th">
+   <article class="tc"><h3>Piano inclinato: il metodo</h3><div class="pg">pagg. 90–91</div>
+    <ul><li>Assi: <b>x lungo il piano</b> (verso il moto), <b>y perpendicolare</b>.</li>
+    <li>Il peso si scompone: lungo il piano <b>mg sin α</b>, perpendicolare <b>mg cos α</b>.</li>
+    <li>Asse y in equilibrio: <b>F<sub>V</sub> = mg cos α</b>.</li>
+    <li>Se il piano è dato con altezza h e lunghezza L: <b>sin α = h/L</b>, cos α = b/L con b = √(L² − h²).</li></ul></article>
+   <article class="tc"><h3>Senza attrito</h3><div class="pg">pag. 91, formula [5]</div>
+    <span class="f">a = g sin α</span>
+    <ul><li>Non dipende dalla massa: tutti i corpi scendono con la stessa a.</li>
+    <li>È un moto uniformemente accelerato: servono le leggi della cinematica (scheda accanto).</li>
+    <li>Se il corpo sale, la stessa a lo <b>rallenta</b>.</li></ul></article>
+   <article class="tc"><h3>Con attrito dinamico</h3><div class="pg">pagg. 91–92, sistema [4]</div>
+    <span class="f">mg sin α − μ<sub>d</sub> F<sub>V</sub> = ma</span>
+    <span class="f">a = g (sin α − μ<sub>d</sub> cos α)</span>
+    <ul><li>Anche qui la massa si semplifica (esempio di Sofia, pag. 92: a = 2,2 m/s²).</li>
+    <li class="trap">Trappola: l'attrito è μ<sub>d</sub>·F<sub>V</sub> = μ<sub>d</sub>·mg cos α, non μ<sub>d</sub>·mg.</li>
+    <li>F<sub>V</sub> invece dipende dalla massa: se aggiungi massa cambia (n. 61).</li></ul></article>
+   <article class="tc"><h3>Cinematica che serve</h3><div class="pg">moto uniformemente accelerato</div>
+    <span class="f">v = v<sub>0</sub> + a t</span><span class="f">s = v<sub>0</sub> t + ½ a t²</span><span class="f">v² = v<sub>0</sub>² + 2 a s</span>
+    <ul><li>Partenza da fermo: s = ½ a t² e v² = 2 a s.</li><li>Se decelera, a è negativa.</li></ul></article>
+   <article class="tc"><h3>Due blocchi che si spingono</h3><div class="pg">pagg. 92–94, sistema [6]</div>
+    <ul><li>Stessa accelerazione per entrambi. Un diagramma delle forze <b>per ogni blocco</b>.</li>
+    <li>Terzo principio: F<sub>2→1</sub> = −F<sub>1→2</sub>, stesso modulo F.</li></ul>
+    <span class="f">F<sub>est</sub> − F − μ<sub>d</sub> m<sub>1</sub> g = m<sub>1</sub> a</span><span class="f">F − μ<sub>d</sub> m<sub>2</sub> g = m<sub>2</sub> a</span>
+    <ul><li>Senza attrito: a = F<sub>est</sub>/(m<sub>1</sub>+m<sub>2</sub>) e F = m<sub>2</sub> a.</li>
+    <li>Trucco: sommando le equazioni la forza interna F sparisce.</li></ul></article>
+   <article class="tc"><h3>Due blocchi legati da una fune</h3><div class="pg">pagg. 94–95, sistema [7]</div>
+    <ul><li>Filo inestensibile → <b>stessa accelerazione</b>. Filo di massa trascurabile → la <b>tensione</b> ha lo stesso modulo ai due capi.</li></ul>
+    <span class="f">F<sub>T</sub> − μ<sub>d</sub> m<sub>1</sub> g = m<sub>1</sub> a</span><span class="f">F<sub>est</sub> − F<sub>T</sub> − μ<sub>d</sub> m<sub>2</sub> g = m<sub>2</sub> a</span>
+    <span class="f">a = F<sub>est</sub>/(m<sub>1</sub>+m<sub>2</sub>) − μ<sub>d</sub> g</span><span class="f">F<sub>T</sub> = m<sub>1</sub>F<sub>est</sub>/(m<sub>1</sub>+m<sub>2</sub>)</span>
+    <ul><li class="trap">Se i coefficienti di attrito sono diversi (n. 79) o c'è attrito su un solo blocco (n. 78), le formule finali cambiano: riparti dal sistema.</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<style>
+.eve{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px}
+.eve ul{margin:10px 0 0;padding-left:20px}.eve li{margin-bottom:6px}
+</style>
+<section class="band" id="vigilia" style="padding-top:0">
+ <div class="wrap eve">
+  <h2>Prima del compito, in 15 minuti</h2>
+  <ul>
+   <li>Rileggi solo le righe in rosso dei due giorni: sono i tuoi errori tipici.</li>
+   <li>Ripeti a voce: assi lungo il piano, F<sub>V</sub> = mg cos α, attrito = μ<sub>d</sub> F<sub>V</sub>, un diagramma per ogni corpo, stessa a per corpi uniti.</li>
+   <li>Ad ogni esercizio del compito: disegno, dati con unità, sistema di equazioni, solo alla fine i numeri. Controlla che il risultato abbia senso (a minore di g sul piano inclinato).</li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<script>
+{
+const E={
+ 37:{p:113,g:"Senza attrito",t:"Blocco d'acciaio su piano liscio alto 81 cm e lungo 2,4 m: accelerazione?",h:"sin α = h/L, poi a = g sin α.",r:"3,3 m/s²",m:1},
+ 45:{p:114,g:"Senza attrito",t:"Mattoncino da fermo su piano liscio lungo 78 cm e alto 12 cm: Δt per arrivare in fondo?",h:"a = g·h/L; da L = ½ a Δt² ricavi Δt = √(2L/a).",r:"1,0 s",m:1},
+ 47:{p:114,g:"Senza attrito",t:"Stesso mattoncino (78 cm), Δt = 0,72 s: angolo del piano?",h:"a = 2L/Δt², poi sin α = a/g.",r:"18°"},
+ 54:{p:114,g:"Senza attrito",t:"Oggetto lanciato in salita a 27°, v₀ = 3,8 m/s, in cima 0,40 m/s: lunghezza del piano?",h:"In salita decelera con a = g sin 27°. v² = v₀² − 2aL → L = (v₀² − v²)/(2a).",r:"1,6 m"},
+ 40:{p:113,g:"Con attrito",t:"Scatola su piano a 30°, μd = 0,40: accelerazione?",h:"a = g (sin α − μd cos α).",r:"1,5 m/s²",m:1},
+ 42:{p:113,g:"Con attrito",t:"Ghiaccio su piano alto 35 cm e lungo 1,15 m, μd = 0,080: accelerazione?",h:"sin α = h/L, cos α = √(1 − sin²α), poi a = g (sin α − μd cos α).",r:"2,2 m/s²",m:1},
+ 50:{p:114,g:"Con attrito",t:"Sciatrice: l = 29 m, h = 5,85 m, m = 68,7 kg, μd = 0,103. Accelerazione e reazione vincolare?",h:"Segui i 3 passi del libro: b = √(l² − h²); sin α = h/l, cos α = b/l; F_V = mg cos α; a = g (sin α − μd cos α).",r:"1,0 m/s²; 6,6 × 10² N"},
+ 61:{p:115,g:"Con attrito",t:"Carrello 8,3 kg su piano a 26°, μd = 0,25; poi si aggiunge una valigia da 3,1 kg. a e F_V prima e dopo?",h:"a = g (sin α − μd cos α) non dipende dalla massa, quindi resta uguale. F_V = m g cos α cambia: usa 8,3 kg e poi 11,4 kg.",r:"2,1 m/s² e 2,1 m/s²; 73 N e 1,0 × 10² N"},
+ 65:{p:116,g:"Corpi a contatto",t:"Tre casse uguali su piano liscio, spinte da sinistra. Contatto sinistra–centro più o meno intenso di centro–destra?",h:"Tutte hanno la stessa a. Chiediti: quante casse deve accelerare ciascuna forza di contatto?",r:"Domanda a parole, senza risultato nel libro. Risposta: più intensa, il doppio. Con a = F/(3m), la cassa di sinistra deve spingere 2 casse (F₁₂ = 2ma = 2F/3), quella centrale ne spinge solo una (F₂₃ = ma = F/3).",m:1,lbl:"Risposta"},
+ 68:{p:116,g:"Corpi a contatto",t:"Due casse su piano liscio, m₁ = 2,0 kg. F se F_est = 12 N e m₂ = 1,0 kg?",h:"a = F_est/(m₁ + m₂); la forza tra le casse accelera solo m₂: F = m₂ a.",r:"4,0 N",m:1},
+ 69:{p:116,g:"Corpi a contatto",t:"Stesse casse, m₁ = 2,0 kg: F_est se m₂ = 5,0 kg e F = 2,0 N?",h:"Al contrario: a = F/m₂, poi F_est = (m₁ + m₂) a.",r:"2,8 N"},
+ 80:{p:117,g:"Corpi a contatto",t:"Tre scatole 1,0, 2,0 e 3,0 kg su tavolo liscio, spinta 24 N sulla prima. Forze di contatto?",h:"a = 24 N / 6,0 kg. La prima spinge 2 + 3 kg; la seconda spinge 3 kg. Per il terzo principio, le forze di contatto a coppie hanno lo stesso modulo.",r:"20 N, 20 N, 12 N, 12 N"},
+ 70:{p:116,g:"Fune",t:"Casse 2,3 kg (tirata) e 3,7 kg legate, piano liscio, F_est = 41 N: a e tensione?",h:"a = F_est/(m₁ + m₂); la tensione accelera solo la seconda: T = m₂ a.",r:"6,8 m/s²; 25 N",m:1},
+ 71:{p:116,g:"Fune",t:"Stesse casse, tensione 34 N: a e F_est?",h:"a = T/m₂, poi F_est = (m₁ + m₂) a.",r:"9,2 m/s²; 55 N",m:1},
+ 78:{p:117,g:"Fune",t:"m₁ = 1,2 kg e m₂ = 2,7 kg legati, forza 35 N su m₂; attrito 0,30 solo su m₂. a e tensione?",h:"m₂: F − T − μ m₂ g = m₂ a. m₁: T = m₁ a. Sommando: a = (F − μ m₂ g)/(m₁ + m₂).",r:"6,9 m/s²; 8,3 N"},
+ 79:{p:117,g:"Fune",t:"Come il 78, ma attrito 0,40 su m₁ e 0,30 su m₂. a e tensione?",h:"m₁: T − μ₁ m₁ g = m₁ a. m₂: F − T − μ₂ m₂ g = m₂ a. Sommando: a = (F − μ₁m₁g − μ₂m₂g)/(m₁ + m₂); poi T = m₁ (a + μ₁ g).",r:"5,7 m/s²; 12 N"},
+ "es94":{p:94,g:"Esempio",t:"Esempio a pag. 94 (m₁ = 1 kg, m₂ = 2 kg, F_est = 9 N, senza attrito). Completa l'ultimo calcolo, poi rifallo coprendo la risoluzione e rispondi al riquadro «?»: forza risultante sul primo blocco.",h:"a = F_est/(m₁ + m₂), F = m₂ a. Sul primo blocco agiscono F_est (avanti) e F (indietro).",r:"a = 3 m/s²; F = 6 N; risultante sul primo blocco = 9 N − 6 N = 3 N (verifica: m₁ a = 1 kg · 3 m/s² = 3 N)."},
+ 67:{p:116,g:"Corpi a contatto",t:"Due casse, m₁ = 2,0 kg: F se F_est = 12 N e m₂ = 4,0 kg?",h:"a = F_est/(m₁ + m₂), poi F = m₂ a.",r:"8,0 N"},
+ 38:{p:113,g:"Senza attrito",t:"Blocco su piano liscio con a = 3,5 m/s²: angolo α?",h:"sin α = a/g.",r:"21°"},
+ 41:{p:113,g:"Con attrito",t:"Scatola su piano a 30° con a = 2,6 m/s²: μd?",h:"Dalla formula con attrito: μd = (g sin α − a)/(g cos α).",r:"0,27"},
+ 46:{p:114,g:"Senza attrito",t:"Mattoncino da fermo, piano liscio lungo 78 cm inclinato di 7,6°: velocità finale?",h:"a = g sin 7,6°, poi v² = 2 a L.",r:"1,4 m/s"},
+ 53:{p:114,g:"Senza attrito",t:"Blocco a 1,2 m/s entra in un tratto in discesa a 13° e lo percorre in 2,3 s: velocità alla fine del tratto?",h:"a = g sin 13°, poi v = v₀ + a t.",r:"6,3 m/s"},
+ 8:{p:110,g:"Secondo principio",t:"40 N su un tavolo vuoto danno 3,4 m/s²; con 10 libri sopra 2,4 m/s². Massa dei libri?",h:"m_tavolo = F/a₁; m_totale = F/a₂; massa dei libri = differenza.",r:"4,9 kg"},
+ 1:{p:110,g:"Primo principio",t:"Cellulare lanciato in alto in un aereo in crociera: Susanna o Giacomo?",h:"Un aereo a velocità costante è un sistema inerziale? Che velocità orizzontale ha il cellulare quando parte?",r:"Ha ragione Susanna: l'aereo a velocità costante è un sistema inerziale; il cellulare parte con la stessa velocità orizzontale dell'aereo e la conserva per inerzia, quindi ricade in mano.",lbl:"Risposta"},
+ 2:{p:110,g:"Primo principio",t:"Una scatola che scivola sul pavimento si ferma: viola il principio d'inerzia?",h:"Sulla scatola la forza risultante è davvero nulla?",r:"No: si ferma perché agisce l'attrito, quindi la risultante non è nulla. Il principio d'inerzia vale solo quando la risultante è zero.",lbl:"Risposta"},
+ 3:{p:110,g:"Diagramma delle forze",t:"Diagramma con una sola forza verso il basso: a quali situazioni corrisponde (a, b, c)?",h:"Quali situazioni hanno soltanto il peso?",r:"a (sfera nel vuoto) e b (pallone in volo, trascurando l'aria). Non c: la palla ferma sul tavolo ha anche la reazione vincolare verso l'alto.",lbl:"Risposta"},
+ 14:{p:110,g:"Secondo principio",t:"Samantha, 60 kg, sulla Stazione Spaziale spinge la parete con 33 N: sua accelerazione?",h:"Terzo principio: la parete spinge lei con 33 N. Poi a = F/m.",r:"0,55 m/s²"},
+ 15:{p:110,g:"Secondo principio",t:"Nuotatore 76 kg spinge il bordo con 130 N, l'acqua oppone 46 N: accelerazione?",h:"Risultante = 130 N − 46 N, poi a = F_tot/m.",r:"1,1 m/s²"}
+};
+const ex=(ids,pr)=>'<div class="exs">'+ids.map(k=>{const e=E[k];const id='x'+k;const n=k==='es94'?'Esempio pag. 94':'n. '+k+' · pag. '+e.p;return `<div class="ex" data-id="${id}"><div class="exh"><b>${n}</b>${e.m&&pr===1?'<span class="min">minimo</span>':''}</div><p>${e.t}</p><label><input type="checkbox" data-k="${id}">Fatto e corretto</label><div class="btns"><button data-t="h">Impostazione</button><button data-t="r">${e.lbl||'Risultato'}</button></div><div class="rev" data-r="h">${e.h}</div><div class="rev" data-r="r">${e.r}</div></div>`}).join('')+'</div>';
+const T=(p)=>`<span class="tag t${p}">${['','Primo','Secondo','Terzo','Quarto'][p]}</span>`;
+const B=(d,s,title,p,body)=>`<div class="blk"><div class="dur">${d}<small>${s}</small></div><div><h3>${title} ${p?T(p):''}</h3>${body}</div></div>`;
+const P=(d,txt)=>`<div class="blk pause"><div class="dur" style="color:var(--soft)">${d}</div><div><h3 style="color:var(--soft)">${txt}</h3></div></div>`;
+document.getElementById('d1').innerHTML=[
+ B('40 min','teoria','Studia il piano inclinato, senza e con attrito',1,'<p>Libro, pagg. 90–92: diagramma delle forze, tabella delle componenti, sistema [4], formula [5] e l\'esempio di Sofia. Poi chiudi il libro e riscrivi a memoria la scheda <a href="#teoria">Piano inclinato</a>.</p>'),
+ B('60 min','4 esercizi','Gruppo 1 · piano inclinato senza attrito',1,'<p>Ricorda le leggi della cinematica: in 45, 47 e 54 servono.</p>'+ex([37,45,47,54],1)),
+ P('15 min','Pausa vera, lontano dalla scrivania'),
+ B('70 min','4 esercizi','Gruppo 2 · piano inclinato con attrito',1,'<p>Prima di ogni calcolo scrivi F<sub>V</sub> = mg cos α e F<sub>d</sub> = μ<sub>d</sub> F<sub>V</sub>.</p>'+ex([40,42,50,61],1)),
+ P('15 min','Pausa'),
+ B('25 min','teoria','Studia i corpi a contatto',1,'<p>Pagg. 92–93, paragrafo 3 fino al sistema [6]: perché si fanno due diagrammi distinti e dove entra il terzo principio.</p>'),
+ B('50 min','4 esercizi','Gruppo 3 · corpi a contatto',1,'<p>Il n. 65 è una domanda a parole: scrivi la risposta e il perché, poi confrontala.</p>'+ex([65,68,69,80],1)),
+ B('10 min','chiusura','Rileggi le righe in rosso di oggi',0,'<p>Segna con l\'evidenziatore l\'errore che hai fatto più spesso: domani lo controlli per primo.</p>')
+].join('');
+document.getElementById('d2').innerHTML=[
+ B('10 min','riscaldamento','Ripasso lampo degli errori di ieri',0,'<p>Rileggi le righe d\'errore e la scheda del piano inclinato con attrito.</p>'),
+ B('30 min','teoria','Studia i corpi legati da una fune',1,'<p>Pagg. 94–95, da «Due blocchi che si tirano» fino al titolo «Due blocchi che si tirano e una carrucola ideale», escluso: filo inestensibile, tensione, sistema [7].</p>'),
+ B('70 min','4 esercizi','Gruppo 4 · corpi legati da una fune',1,'<p>Per 78 e 79 segui i passi del libro: diagrammi, due equazioni, sistema.</p>'+ex([70,71,78,79],1)),
+ P('15 min','Pausa'),
+ B('30 min','esempio + 1','Esempio di pag. 94 e n. 67',2,'<p>Completa l\'ultimo calcolo dell\'esempio, poi rifallo da sola coprendo la risoluzione e rispondi al riquadro «?».</p>'+ex(['es94',67],2)),
+ B('60 min','5 esercizi','Esercizi di consolidamento',3,'<p>Stesso metodo: prova, controllo, correzione in rosso, una riga per errore.</p>'+ex([38,41,46,53,8],3)),
+ P('10 min','Pausa'),
+ B('30 min','5 esercizi','Pag. 110: i tre principi',4,'<p>I nn. 1, 2 e 3 sono domande a parole: rispondi con il perché.</p>'+ex([1,2,3,14,15],4)),
+ B('20 min','prova finale','Rifai un esercizio per gruppo, a scelta tra quelli sbagliati',0,'<p>Senza guardare la correzione. Se ora esce giusto, l\'errore è superato.</p>')
+].join('');
+let S={};try{S=JSON.parse(localStorage.getItem('ripasso-dinamica')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ripasso-dinamica',JSON.stringify(S))}catch(e){}};
+const boxes=[...document.querySelectorAll('.ex input')];
+const upd=()=>{let n=0;boxes.forEach(b=>{b.checked=!!S[b.dataset.k];b.closest('.ex').classList.toggle('done',b.checked);if(b.checked)n++});document.getElementById('pbar').style.width=(100*n/boxes.length)+'%';document.getElementById('ptxt').textContent=n+' di '+boxes.length+' esercizi fatti'};
+boxes.forEach(b=>b.addEventListener('change',()=>{S[b.dataset.k]=b.checked;save();upd()}));
+document.querySelectorAll('.btns button').forEach(btn=>{btn.setAttribute('aria-expanded','false');btn.addEventListener('click',()=>{const r=btn.closest('.ex').querySelector('[data-r="'+btn.dataset.t+'"]');const o=r.classList.toggle('show');btn.setAttribute('aria-expanded',o)})});
+document.getElementById('reset').addEventListener('click',()=>{S={};save();upd()});
+upd();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
